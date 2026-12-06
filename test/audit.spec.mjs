@@ -13,7 +13,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 const PLUGIN = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const host = await import(pathToFileURL(join(PLUGIN, 'src/index.js')).href)
 const store = await import(pathToFileURL(join(PLUGIN, 'src/store.js')).href)
-const { Session, SessionId, SESSION_FORMAT_VERSION, pluginRecordOf } = await import('@deepseek-ai/dsh-session')
+const { pluginRecordOf } = await import('@deepseek-ai/dsh-session-store')
+const { SessionId } = await import('@deepseek-ai/dsh-session')
+const { detachedSession } = await import('./session-fixture.mjs')
 
 /** Every plugin record one Session holds, in log order. */
 const recordsOf = (target) => Array.from({ length: Number(target.seq) })
@@ -23,10 +25,7 @@ const recordsOf = (target) => Array.from({ length: Number(target.seq) })
 
 /** One Session carrying the workspace this suite judges commands in. */
 const sessionAt = (id) => {
-  const sessionId = SessionId(id)
-  return Session.create(sessionId, undefined, {
-    version: SESSION_FORMAT_VERSION, id: sessionId, createdAt: Date.now(), cwd: CWD, isSeeded: false,
-  })
+  return detachedSession(SessionId(id), { cwd: CWD })
 }
 
 /** The decision payloads a Session recorded, oldest first. */

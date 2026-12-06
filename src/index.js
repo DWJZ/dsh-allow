@@ -21,7 +21,7 @@
  * what answers it is one operation of one tool — see `src/toolrules.js`.
  */
 import { homedir } from 'node:os'
-import { appendPluginRecord } from '@deepseek-ai/dsh-session'
+import { appendPluginRecord } from '@deepseek-ai/dsh-session-store'
 import { canonicalPath, describeRule, protectedRefusal } from './fspolicy.js'
 import { describeToolRule, isJudgedTool, matchToolRule, matchedToolRuleOf, toolRequestOf } from './toolrules.js'
 import { evaluateCommandLine } from './decide.js'

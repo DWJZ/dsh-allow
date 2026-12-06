@@ -34,7 +34,9 @@ const check = (name, condition, detail = '') => {
   }
 }
 
-const { Session, SessionId, SESSION_FORMAT_VERSION, pluginRecordOf } = await import('@deepseek-ai/dsh-session')
+const { pluginRecordOf } = await import('@deepseek-ai/dsh-session-store')
+const { SessionId } = await import('@deepseek-ai/dsh-session')
+const { detachedSession } = await import('./session-fixture.mjs')
 
 /**
  * Every plugin record one Session holds, in log order.
@@ -52,14 +54,7 @@ const recordsOf = (target) => Array.from({ length: Number(target.seq) })
  * @returns the Session.
  */
 const sessionAt = (id) => {
-  const sessionId = SessionId(id)
-  return Session.create(sessionId, undefined, {
-    version: SESSION_FORMAT_VERSION,
-    id: sessionId,
-    createdAt: Date.now(),
-    cwd: CWD,
-    isSeeded: false,
-  })
+  return detachedSession(SessionId(id), { cwd: CWD })
 }
 
 const logger = { info: () => {}, warn: () => {}, error: () => {} }
